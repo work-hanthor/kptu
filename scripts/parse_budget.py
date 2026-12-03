@@ -25,7 +25,7 @@ def yc_extract(ms):
     a = [m["d"] for m in ms if "종합정책질의" in t(m)]
     ec = [m["d"] for m in ms if re.search(r"(?<!비)경제부처", t(m))]
     ne = [m["d"] for m in ms if "비경제부처" in t(m)]
-    sub = [m["d"] for m in ms if "소위" in m["title"]]
+    sub = [m["d"] for m in ms if "조정소위" in m["title"]]  # 예산안등조정소위원회만 (결산심사소위 등 제외)
     fin = [m["d"] for m in ms if "소위" not in m["title"] and "의결" in m["ang"] and re.search(r"예산안", m["ang"])]
     if p: e["p"] = min(p)
     if a: e["a"] = rng(a)

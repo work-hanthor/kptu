@@ -850,7 +850,7 @@ footer{font-size:12px;color:var(--ink-3);border-top:1px solid var(--rule);paddin
     const span=r=>{ if(!r) return null; const a=first(r), b=Array.isArray(r)?r[1]:null; if(!a) return null; if(!b||b===a) return mdx(a);
       const da=parse(a), db=parse(b); return mdx(a)+"~"+(da.getMonth()===db.getMonth()?db.getDate():mdx(b)); };
     // [시작일, 단계 아래 작은 날짜]
-    const S=[["2026-09-03","9/3"],["2026-09-04",null],["2026-11-02","11/2~"],[first(y.a),null],[first(y.a),span(y.a)],[first(y.e),span(y.e)],[first(y.n),span(y.n)],[y.s||null,y.s?mdx(y.s)+"~":"미정"],[y.c||null,y.c?mdx(y.c):"소위 의결 시"],[y.pl||null,y.pl?mdx(y.pl):"법정시한\n12/2"],[null,null]];
+    const S=[["2026-09-03","9/3"],["2026-09-04",null],["2026-11-02","11/2~"],[first(y.a),null],[first(y.a),span(y.a)],[first(y.e),span(y.e)],[first(y.n),span(y.n)],[y.s||null,y.s?mdx(y.s)+"~":"미정"],[y.c||null,y.c?mdx(y.c):(y.pl?null:"소위 의결 시")],[y.pl||null,y.pl?mdx(y.pl)+" 의결":"법정시한\n12/2"],[null,null]];
     const t=todayStr(); let now=0;
     S.forEach((x,i)=>{ if(x[0]&&x[0]<=t) now=i; });
     BUDGET_STEPS.forEach((tx,i)=>{
@@ -892,7 +892,7 @@ footer{font-size:12px;color:var(--ink-3);border-top:1px solid var(--rule);paddin
 
   // ---- 최종 변경 기록 ----
   // 현황판 화면(구성·일정표 등)을 마지막으로 고쳐 게시한 시각. 게시할 때마다 갱신합니다.
-  const PAGE_UPDATED={at:"2026-11-27T08:30:08Z", action:"현황판 수정"};
+  const PAGE_UPDATED={at:"2026-12-03T06:35:00Z", action:"현황판 수정"};
   let lastChange=null;
   function renderLastChange(){
     const l=$("#syncLabel");
@@ -915,14 +915,15 @@ footer{font-size:12px;color:var(--ink-3);border-top:1px solid var(--rule);paddin
     if(vb && !vb.hidden){
       const k=diff(BUDGET_START);
       if(k>0){ $("#d1lbl").textContent="예산심의 개시"; setNum(a,dLabel(BUDGET_START),"2026. 11. 2. 기준"); if(k<=7) a.classList.add("hot"); }
-      else { $("#d1lbl").textContent="예산심의 진행"; setNum(a,(1-k)+"일차","2026. 11. 2. 기준"); a.classList.add("hot"); }
+      else if(diff("2026-12-02")>=0){ $("#d1lbl").textContent="예산심의 진행"; setNum(a,(1-k)+"일차","2026. 11. 2. 기준"); a.classList.add("hot"); }
+      else { $("#d1lbl").textContent="예산심의"; setNum(a,"종료","2026. 12. 2. 본회의 의결"); a.classList.add("muted"); }
     } else {
       const n=diff(AUDIT_START);
       if(n>0){ $("#d1lbl").textContent="국정감사 개시"; setNum(a,dLabel(AUDIT_START)); if(n<=7) a.classList.add("hot"); }
       else if(diff(AUDIT_END)>=0){ $("#d1lbl").textContent="국정감사 진행"; setNum(a,(1-n)+"일차"); a.classList.add("hot"); }
       else { $("#d1lbl").textContent="국정감사"; setNum(a,"종료"); a.classList.add("muted"); }
     }
-    const b=$("#d2"), m=diff("2026-12-02"); setNum(b,dLabel("2026-12-02"),"2026. 12. 2."); b.classList.toggle("hot",m>=0&&m<=7);
+    const b=$("#d2"), m=diff("2026-12-02"); setNum(b,m<0?"의결 완료":dLabel("2026-12-02"),"2026. 12. 2."); b.classList.toggle("muted",m<0); b.classList.toggle("hot",m>=0&&m<=7);
   }
   renderDday(); setInterval(renderDday, 60000);
 
@@ -932,24 +933,24 @@ footer{font-size:12px;color:var(--ink-3);border-top:1px solid var(--rule);paddin
   const BUD_COMS=["예산결산특별","국회운영","법제사법","정무","재정경제기획","교육","과학기술정보방송통신","외교통일","국방","행정안전","문화체육관광","농림축산식품해양수산","산업통상자원중소벤처기업","보건복지","기후에너지환경노동","국토교통","정보","성평등가족"];
   const BUD_SCHED={
     // 예결위 (2027년도 예산안 심사 일정표 기준): p=공청회, a=종합정책질의, e=경제부처, n=비경제부처, b=부별심사 전체, s=조정소위 시작, c=전체회의 의결, pl=본회의
-    "예산결산특별":{p:"2026-10-30", a:["2026-11-04","2026-11-05"], e:["2026-11-09","2026-11-10"], n:["2026-11-11","2026-11-13"], b:["2026-11-09","2026-11-13"], s:"2026-11-16", sd:["2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20"], c:null},
-    "국회운영":{a:"2026-11-16", b:["2026-11-17","2026-11-17"]},
+    "예산결산특별":{p:"2026-10-30", a:["2026-11-04","2026-11-05"], e:["2026-11-09","2026-11-10"], n:["2026-11-11","2026-11-13"], b:["2026-11-09","2026-11-13"], s:"2026-11-16", sd:["2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-21","2026-11-23","2026-11-24","2026-11-26","2026-11-27"], c:null, pl:"2026-12-02"},
+    "국회운영":{a:"2026-11-16", b:["2026-11-17","2026-11-26"], c:"2026-11-26"},
     "법제사법":{a:"2026-11-04", b:["2026-11-09","2026-11-09"], c:"2026-11-16"},
     "정무":{a:"2026-11-09", b:["2026-11-10","2026-11-12"], c:"2026-11-12"},
-    "재정경제기획":{a:"2026-11-03", b:["2026-11-06","2026-11-12"]},
+    "재정경제기획":{a:"2026-11-03", b:["2026-11-06","2026-11-18"], c:"2026-11-19"},
     "교육":{a:"2026-11-09", b:["2026-11-13","2026-11-13"], c:"2026-11-16"},
     "과학기술정보방송통신":{a:"2026-11-06", b:["2026-11-10","2026-11-12"], c:"2026-11-13"},
-    "외교통일":{a:"2026-11-12"},
+    "외교통일":{a:"2026-11-12", b:["2026-11-17","2026-11-18"], c:"2026-11-19"},
     "국방":{a:"2026-11-09", b:["2026-11-11","2026-11-12"], c:"2026-11-16"},
     "행정안전":{a:"2026-11-11", b:["2026-11-12","2026-11-12"], c:"2026-11-16"},
     "문화체육관광":{a:"2026-11-05", b:["2026-11-09","2026-11-11"], c:"2026-11-11"},
     "농림축산식품해양수산":{a:"2026-11-05", b:["2026-11-10","2026-11-11"], c:"2026-11-11"},
     "산업통상자원중소벤처기업":{a:"2026-11-09", b:["2026-11-11","2026-11-12"]},
     "보건복지":{a:"2026-11-10", b:["2026-11-12","2026-11-13"], c:"2026-11-13"},
-    "기후에너지환경노동":{a:"2026-11-09", b:["2026-11-16","2026-11-16"]},
-    "국토교통":{a:"2026-11-12", b:["2026-11-16","2026-11-17"]},
+    "기후에너지환경노동":{a:"2026-11-09", b:["2026-11-16","2026-11-19"], c:"2026-11-19"},
+    "국토교통":{a:"2026-11-12", b:["2026-11-16","2026-11-17"], c:"2026-11-18"},
     "정보":{a:"2026-11-24", b:["2026-11-24","2026-11-24"], c:"2026-11-25"},
-    "성평등가족":{a:"2026-11-12", b:["2026-11-16","2026-11-16"]}
+    "성평등가족":{a:"2026-11-12", b:["2026-11-16","2026-11-16"], c:"2026-11-17"}
   };
   const BUD_ISSUES={ /* 예: "기후에너지환경노동":["쟁점 1","쟁점 2"] */ };
   const bschOpen=new Set();
@@ -973,11 +974,12 @@ footer{font-size:12px;color:var(--ink-3);border-top:1px solid var(--rule);paddin
         else tr.append(el("td",{class:"tbd",colspan:"4"},"일정 미정"));
       } else {
         const A=rng(v.a), B=rng(v.b), C=rng(v.c);
-        tr.append(cell(A),cell(B),(!C&&yc)?el("td",{},"소위 의결 시"):cell(C));
+        tr.append(cell(A),cell(B),(!C&&yc)?el("td",{},v.pl?"—":"소위 의결 시"):cell(C));
         let chip=null;
         if(yc){
           const E=rng(v.e), N=rng(v.n);
-          if(C&&t>=C.a) chip=el("span",{class:"bchip end"},"예결위 의결");
+          if(v.pl&&t>=v.pl) chip=el("span",{class:"bchip end"},"본회의 의결 완료");
+          else if(C&&t>=C.a) chip=el("span",{class:"bchip end"},"예결위 의결");
           else if(v.s&&t>=v.s) chip=el("span",{class:"bchip yc"},"조정소위 심사 중");
           else if(B&&t>B.b) chip=el("span",{class:"bchip up"},"조정소위 심사 예정");
           else if(N&&t>=N.a&&t<=N.b) chip=el("span",{class:"bchip yc"},"비경제부처 심사 중");
@@ -989,7 +991,7 @@ footer{font-size:12px;color:var(--ink-3);border-top:1px solid var(--rule);paddin
           else if(active) chip=el("span",{class:"bchip yc"},"상임위 예비심사 중");
           else chip=el("span",{class:"bchip pre"},t<"2026-11-01"?"국정감사 진행중":"심의 예정");
         } else {
-          if(C&&t>=C.a) chip=el("span",{class:"bchip end"},"예비심사 종료");
+          if((C&&t>=C.a)||(BUD_SCHED["예산결산특별"]&&BUD_SCHED["예산결산특별"].pl&&t>=BUD_SCHED["예산결산특별"].pl)) chip=el("span",{class:"bchip end"},"예비심사 종료");
           else if(!A||t<A.a) chip=el("span",{class:"bchip pre"},t<"2026-11-01"?"국정감사 진행중":"심의 예정");
           else if(t===A.a) chip=el("span",{class:"bchip now"},"전체회의 상정");
           else chip=el("span",{class:"bchip "+(B&&t>=B.a&&t<=B.b?"now":"up")},"소위원회 심사중");
@@ -1003,7 +1005,7 @@ footer{font-size:12px;color:var(--ink-3);border-top:1px solid var(--rule);paddin
         const box=el("div",{class:"ycs-days"});
         v.sd.forEach((x,k)=>{ const st=t>x?"ok":(t===x?"now":""); const d=parse(x);
           box.append(el("span",{class:"ycs-d "+st}, (d.getMonth()+1)+"/"+d.getDate()+"("+wd(x)+")", el("small",{},(k+1)+"일차"+(st==="now"?" · 오늘":"")))); });
-        if(!v.c){ const last=parse(v.sd[v.sd.length-1]); const nx=new Date(last.getTime()+86400000*((8-last.getDay())%7||7)); box.append(el("span",{class:"ycs-d tbd"},(nx.getMonth()+1)+"/"+nx.getDate()+"~",el("small",{},"추후 공지"))); }
+        if(!v.c&&!v.pl){ const last=parse(v.sd[v.sd.length-1]); const nx=new Date(last.getTime()+86400000*((8-last.getDay())%7||7)); box.append(el("span",{class:"ycs-d tbd"},(nx.getMonth()+1)+"/"+nx.getDate()+"~",el("small",{},"추후 공지"))); }
         tb.append(el("tr",{class:"ycs"}, el("td",{colspan:"5"}, el("div",{class:"ycs-w"}, el("span",{class:"ycs-l"},"└ 예산안등조정소위원회"), box))));
       }
       if(iss&&iss.length&&bschOpen.has(c)) tb.append(el("tr",{class:"issrow"},el("td",{colspan:"5"},el("div",{class:"issbox"},el("b",{},c+" 쟁점 사안"),el("ul",{},iss.map(x=>el("li",{},x)))))));
@@ -1024,7 +1026,7 @@ footer{font-size:12px;color:var(--ink-3);border-top:1px solid var(--rule);paddin
   })();
 
   // ---- 예산화면 공지 전광판: 문구는 여기만 고치면 됨 ----
-  const NOTICE_MSGS=["2026년 국정감사 종료 및 예산국회 시작","상임위의 예비심사 일정과 예결위 일정은 동시에 진행되니 주의"];
+  const NOTICE_MSGS=["2027년 예산안 및 기금운용계획안 심의 완료"];
   (function(){
     const tr=document.getElementById("ntTrack"); if(!tr) return;
     const one=()=>NOTICE_MSGS.flatMap((m,i)=>[el("span",{class:i%2?"":"g"},m), el("span",{class:"sep","aria-hidden":"true"},"▶")]);
@@ -1043,8 +1045,8 @@ footer{font-size:12px;color:var(--ink-3);border-top:1px solid var(--rule);paddin
       {name:"국정감사", c:"g", rows:[
         [{a:"10-06",b:"10-30",t:"국정감사(10. 6. ~ 10. 30, 25일간)",key:1}]]},
       {name:"예산 심사", c:"b", rows:[
-        [{a:"09-03",t:"정부 예산안 국회 제출(9. 3.)"},{a:"11-02",b:"11-30",t:"상임위 예비심사·예결위 심사(예정)",tent:1}],
-        [{a:"11-16",b:"11-20",t:"예결위 예산안등조정소위원회(11. 16.~20.)"}],
+        [{a:"09-03",t:"정부 예산안 국회 제출(9. 3.)"},{a:"11-02",b:"12-02",t:"상임위 예비심사·예결위 심사(11. 2.~12. 2.)"}],
+        [{a:"11-16",b:"11-27",t:"예결위 예산안등조정소위원회(11. 16.~27.)"}],
         [{a:"11-27",t:"국회의장 예산안 부수법률안 지정(11. 27.)",end:1}]]},
       {name:"법안심사(본회의)", c:"l", rows:[
         [{a:"09-02",b:"09-02",t:"위원회 법률안 심사(9. 2.)",nolb:1},{a:"09-04",b:"09-06",t:"위원회 법률안 심사(9. 4.~9. 6.)",nolb:1},
