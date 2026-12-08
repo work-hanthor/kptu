@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-08T07:52:25+09:00",
- "count": 240,
+ "fetched_at": "2026-12-08T12:50:47+09:00",
+ "count": 243,
  "rows": [
   {
    "MEETING_DATE": "2026-10-01",
@@ -3095,6 +3095,45 @@
    "UNIT_NM": "제22대",
    "HR_DEPT_CD": "9700408",
    "ANGUN": "1. 법안의결 및 상정<br>"
+  },
+  {
+   "MEETING_DATE": "2026-12-10",
+   "MEETING_TIME": "17:00",
+   "SESS": "제440회국회(임시회)",
+   "DEGREE": 1,
+   "TITLE": "전체회의",
+   "COMMITTEE_NAME": "국방위원회",
+   "LINK_URL2": "https://defense.na.go.kr/cmmit/schl/cmitSchl/view.do?menuNo=2000048&cmtCnclDivCd=001&cmtSchSn=10121642",
+   "UNIT_CD": "100022",
+   "UNIT_NM": "제22대",
+   "HR_DEPT_CD": "9700019",
+   "ANGUN": "1. [ZZ22181]  합동참모의장후보자(김규하) 인사청문요청안<br>2. 합동참모의장후보자(김규하) 인사청문회 실시계획서 채택의 건<br>3. 인사청문회 자료제출요구의 건<br>4. 인사청문회 증인？참고인 출석 요구의 건(필요시)<br>5. 법률안 상정<br>"
+  },
+  {
+   "MEETING_DATE": "2026-12-11",
+   "MEETING_TIME": "10:00",
+   "SESS": "제440회국회(임시회)",
+   "DEGREE": 1,
+   "TITLE": "전체회의",
+   "COMMITTEE_NAME": "정보위원회",
+   "LINK_URL2": "https://intelligence.na.go.kr/cmmit/schl/cmitSchl/view.do?menuNo=2000048&cmtCnclDivCd=001&cmtSchSn=10121644",
+   "UNIT_CD": "100022",
+   "UNIT_NM": "제22대",
+   "HR_DEPT_CD": "9700047",
+   "ANGUN": "1. [ZZ22179]  국가정보원장후보자(강금실) 인사청문요청안<br>2. 국가정보원장후보자(강금실) 인사청문회<br>"
+  },
+  {
+   "MEETING_DATE": "2026-12-17",
+   "MEETING_TIME": "10:00",
+   "SESS": "제440회국회(임시회)",
+   "DEGREE": 2,
+   "TITLE": "전체회의",
+   "COMMITTEE_NAME": "국방위원회",
+   "LINK_URL2": "https://defense.na.go.kr/cmmit/schl/cmitSchl/view.do?menuNo=2000048&cmtCnclDivCd=001&cmtSchSn=10121643",
+   "UNIT_CD": "100022",
+   "UNIT_NM": "제22대",
+   "HR_DEPT_CD": "9700019",
+   "ANGUN": "1. [ZZ22181]  합동참모의장후보자(김규하) 인사청문요청안<br>2. 합동참모의장후보자(김규하) 인사청문회<br>"
   },
   {
    "MEETING_DATE": "2026-12-22",
