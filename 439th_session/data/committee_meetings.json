@@ -1,6 +1,6 @@
 {
- "fetched_at": "2026-12-09T16:12:39+09:00",
- "count": 247,
+ "fetched_at": "2026-12-10T02:23:57+09:00",
+ "count": 248,
  "rows": [
   {
    "MEETING_DATE": "2026-10-01",
@@ -3121,6 +3121,19 @@
    "UNIT_NM": "제22대",
    "HR_DEPT_CD": "9700409",
    "ANGUN": "1. [ZZ22176] 국무위원후보자(외교부장관 임웅순) 인사청문요청안<br>2. 국무위원후보자(외교부장관 임웅순) 인사청문회<br>"
+  },
+  {
+   "MEETING_DATE": "2026-12-10",
+   "MEETING_TIME": "10:00",
+   "SESS": "제440회국회(임시회)",
+   "DEGREE": 1,
+   "TITLE": "전체회의",
+   "COMMITTEE_NAME": "행정안전위원회",
+   "LINK_URL2": "https://adminhom.na.go.kr/cmmit/schl/cmitSchl/view.do?menuNo=2000048&cmtCnclDivCd=001&cmtSchSn=10121651",
+   "UNIT_CD": "100022",
+   "UNIT_NM": "제22대",
+   "HR_DEPT_CD": "9700480",
+   "ANGUN": "1. [ZZ22180] 국무위원후보자(행정안전부장관 한준호) 인사청문요청안<br>2. 국무위원후보자(행정안전부장관 한준호) 인사청문회<br>"
   },
   {
    "MEETING_DATE": "2026-12-10",
