@@ -1,7 +1,7 @@
 {
- "at": "2026-12-18T19:05:08+09:00",
- "ok": false,
- "message": "<urlopen error timed out>",
+ "at": "2026-12-19T00:24:50+09:00",
+ "ok": true,
+ "message": "성공",
  "calls": [
   {
    "params": {
@@ -11,7 +11,60 @@
     "UNIT_CD": "100022",
     "MEETING_DATE": "2026-10"
    },
-   "error": "URLError(TimeoutError('timed out'))"
+   "head": "{\"nrsldhjpaemrmolla\":[{\"head\":[{\"list_total_count\":51},{\"RESULT\":{\"CODE\":\"INFO-000\",\"MESSAGE\":\"정상 처리되었습니다.\"}}]},{\"row\":[{\"MEETING_DATE\":\"2026-10-30\",\"MEETING_TIME\":\"10:00\",\"SESS\":\"제439회국회(정기회)\",\"DEGREE\":4,\"TITLE\":\"전체회의\",\"COMMITTEE_NAME\":\"국회운영위원회\",\"LINK_URL2\":\"https://steering.na.go.kr/cmmit/schl/cmitSchl/view.do?menuNo=2000048&cmtCnclDivCd=001&cmtSchSn=10121453\",\"UNIT_CD\":\"100022\",\"UNIT_NM\":\"제22대\""
+  },
+  {
+   "params": {
+    "Type": "json",
+    "pIndex": 1,
+    "pSize": 1000,
+    "UNIT_CD": "100022",
+    "MEETING_DATE": "2026-11"
+   },
+   "head": "{\"nrsldhjpaemrmolla\":[{\"head\":[{\"list_total_count\":153},{\"RESULT\":{\"CODE\":\"INFO-000\",\"MESSAGE\":\"정상 처리되었습니다.\"}}]},{\"row\":[{\"MEETING_DATE\":\"2026-11-30\",\"MEETING_TIME\":\"10:00\",\"SESS\":\"제439회국회(정기회)\",\"DEGREE\":10,\"TITLE\":\"조세소위원회\",\"COMMITTEE_NAME\":\"재정경제기획위원회\",\"LINK_URL2\":\"https://finance.na.go.kr/cmmit/schl/cmitSchl/view.do?menuNo=2000048&cmtCnclDivCd=002&cmtSchSn=10121610\",\"UNIT_CD\":\"100022\",\"UNIT_NM\":\""
+  },
+  {
+   "params": {
+    "Type": "json",
+    "pIndex": 1,
+    "pSize": 1000,
+    "UNIT_CD": "100022",
+    "MEETING_DATE": "2026-12"
+   },
+   "head": "{\"nrsldhjpaemrmolla\":[{\"head\":[{\"list_total_count\":50},{\"RESULT\":{\"CODE\":\"INFO-000\",\"MESSAGE\":\"정상 처리되었습니다.\"}}]},{\"row\":[{\"MEETING_DATE\":\"2026-12-22\",\"MEETING_TIME\":\"10:00\",\"SESS\":\"제440회국회(임시회)\",\"DEGREE\":1,\"TITLE\":\"농림축산식품법안심사소위원회\",\"COMMITTEE_NAME\":\"농림축산식품해양수산위원회\",\"LINK_URL2\":\"https://agri.na.go.kr/cmmit/schl/cmitSchl/view.do?menuNo=2000048&cmtCnclDivCd=002&cmtSchSn=10121626\",\"UNIT_CD\":\"100022\",\"UNI"
+  },
+  {
+   "params": {
+    "Type": "json",
+    "pIndex": 1,
+    "pSize": 1000,
+    "UNIT_CD": "100022",
+    "MEETING_DATE": "2026-10",
+    "COMMITTEE_NAME": "예산결산특별위원회"
+   },
+   "head": "{\"nrsldhjpaemrmolla\":[{\"head\":[{\"list_total_count\":1},{\"RESULT\":{\"CODE\":\"INFO-000\",\"MESSAGE\":\"정상 처리되었습니다.\"}}]},{\"row\":[{\"MEETING_DATE\":\"2026-10-30\",\"MEETING_TIME\":\"14:00\",\"SESS\":\"제439회국회(정기회)\",\"DEGREE\":2,\"TITLE\":\"전체회의\",\"COMMITTEE_NAME\":\"예산결산특별위원회\",\"LINK_URL2\":\"https://budget.na.go.kr/cmmit/schl/cmitSchl/view.do?menuNo=2000048&cmtCnclDivCd=001&cmtSchSn=10121454\",\"UNIT_CD\":\"100022\",\"UNIT_NM\":\"제22대\","
+  },
+  {
+   "params": {
+    "Type": "json",
+    "pIndex": 1,
+    "pSize": 1000,
+    "UNIT_CD": "100022",
+    "MEETING_DATE": "2026-11",
+    "COMMITTEE_NAME": "예산결산특별위원회"
+   },
+   "head": "{\"nrsldhjpaemrmolla\":[{\"head\":[{\"list_total_count\":18},{\"RESULT\":{\"CODE\":\"INFO-000\",\"MESSAGE\":\"정상 처리되었습니다.\"}}]},{\"row\":[{\"MEETING_DATE\":\"2026-11-27\",\"MEETING_TIME\":\"00:00\",\"SESS\":\"제439회국회(정기회)\",\"DEGREE\":10,\"TITLE\":\"예산안등조정소위원회\",\"COMMITTEE_NAME\":\"예산결산특별위원회\",\"LINK_URL2\":\"https://budget.na.go.kr/cmmit/schl/cmitSchl/view.do?menuNo=2000048&cmtCnclDivCd=002&cmtSchSn=10121603\",\"UNIT_CD\":\"100022\",\"UNIT_NM\""
+  },
+  {
+   "params": {
+    "Type": "json",
+    "pIndex": 1,
+    "pSize": 1000,
+    "UNIT_CD": "100022",
+    "MEETING_DATE": "2026-12",
+    "COMMITTEE_NAME": "예산결산특별위원회"
+   },
+   "head": "{\"nrsldhjpaemrmolla\":[{\"head\":[{\"list_total_count\":2},{\"RESULT\":{\"CODE\":\"INFO-000\",\"MESSAGE\":\"정상 처리되었습니다.\"}}]},{\"row\":[{\"MEETING_DATE\":\"2026-12-02\",\"MEETING_TIME\":\"16:30\",\"SESS\":\"제439회국회(정기회)\",\"DEGREE\":5,\"TITLE\":\"2025회계연도 결산심사소위원회\",\"COMMITTEE_NAME\":\"예산결산특별위원회\",\"LINK_URL2\":\"https://budget.na.go.kr/cmmit/schl/cmitSchl/view.do?menuNo=2000048&cmtCnclDivCd=002&cmtSchSn=10121621\",\"UNIT_CD\":\"100022\",\"UNI"
   }
  ]
 }
